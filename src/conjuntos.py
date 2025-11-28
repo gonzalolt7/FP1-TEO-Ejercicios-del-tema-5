@@ -9,6 +9,13 @@ def elimina_duplicados(lista: list) -> list:
     Devuelve:
     list: La lista sin elementos duplicados, manteniendo el orden original.
     """
+    conjunto=set(lista)
+    lista_creada=[]
+    for elemento in lista:
+        if elemento in conjunto and elemento not in lista_creada:
+            lista_creada.append(elemento)
+    return lista_creada
+
     # TODO: Implementar la función
     pass
 
@@ -22,6 +29,10 @@ def une_conjuntos(lista_de_conjuntos: list[set]) -> set:
     Devuelve:
     set: El conjunto resultante de la unión de todos los conjuntos.
     """
+    conjunto_resultante=set()
+    for n in lista_de_conjuntos:
+        conjunto_resultante=conjunto_resultante.union(n)
+    return conjunto_resultante
     # TODO: Implementar la función
     pass
 
@@ -35,5 +46,12 @@ def intersecta_conjuntos(lista_de_conjuntos: list[set]) -> set:
     Devuelve:
     set: El conjunto resultante de la intersección de todos los conjuntos.
     """
+    if lista_de_conjuntos==[]:
+        return set()
+    else:
+        conjunto_resultante=lista_de_conjuntos[0]
+    for n in lista_de_conjuntos[1:]:
+        conjunto_resultante=conjunto_resultante.intersection(n)
+    return conjunto_resultante
     # TODO: Implementar la función
     pass

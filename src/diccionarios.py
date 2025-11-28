@@ -1,4 +1,4 @@
-from collections import Counter
+from collections import Counter, defaultdict
 
 
 def sustituye_palabras(texto: str, diccionario: dict[str, str]) -> str:
@@ -28,8 +28,19 @@ def indexa_por_iniciales(texto: str) -> dict[str, set[str]]:
          que comienzan por dicha inicial.
     
     """
+    texto=texto.lower()
+    palabras=texto.split()
+    diccionario=defaultdict(set)
+    for n in palabras:
+        diccionario[n[0]].add(n)
+    return diccionario    
+    
+
+texto = "Ana ama a Alberto y a Alicia"
+res = indexa_por_iniciales(texto)
+print(res)
     # TODO: Implementar la función
-    pass
+pass
 
 def construye_frecuencias_bigramas(texto: str) -> dict[str, float]:
     """
